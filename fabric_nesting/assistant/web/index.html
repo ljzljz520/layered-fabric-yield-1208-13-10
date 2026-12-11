@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>铺布调整助手 · 多层铺布模拟器</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">铺</span>
+      <div>
+        <h1>铺布调整助手</h1>
+        <p class="subtitle">多层铺布模拟器 · 盯欠件尺码与各层余宽 · 自动拟补铺方案</p>
+      </div>
+    </div>
+    <div class="top-gates" id="topGates">
+      <span class="gate-pill" id="gateSpeed">30 方案 / 2s</span>
+      <span class="gate-pill" id="gateReview">20 单复核</span>
+      <span class="gate-pill" id="gateSave">对账省时 ≥75%</span>
+      <button class="btn btn-ghost" id="btnRunReview" type="button">运行 20 单对账复核</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel order-panel">
+      <h2>复核订单 <span class="muted" id="orderCount"></span></h2>
+      <div class="order-list" id="orderList"></div>
+    </aside>
+
+    <section class="center-col">
+      <div class="panel" id="orderHeaderPanel">
+        <div id="orderHeader"><p class="muted">正在载入订单…</p></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="panel">
+          <h2>欠件清单（按款式 BOM）</h2>
+          <table class="data-table" id="shortageTable">
+            <thead><tr><th>件号</th><th>部位</th><th>左右</th><th>欠量</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>现场落单与各层余宽</h2>
+          <div id="strayBox"></div>
+          <h3 class="small-title">各层剩下的余宽（mm）</h3>
+          <div id="widthBars" class="width-bars"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>30 种可试排补铺方案</h2>
+          <span class="muted" id="plansMeta"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table plan-table" id="planTable">
+            <thead>
+              <tr>
+                <th></th><th>排名</th><th>方案</th><th>实打实多凑成套</th>
+                <th>左片</th><th>右片</th><th>裁中/摆位</th><th>耗余卷</th>
+              </tr>
+            </thead>
+            <tbody id="planRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel preview-panel" id="previewPanel">
+        <div id="previewBody"><p class="muted">选择一个方案查看补铺收益预览。</p></div>
+      </div>
+
+      <div class="panel" id="reviewPanel">
+        <div class="panel-head">
+          <h2>20 单对账复核（原生引擎 × 逐片逐层轮廓参照版）</h2>
+          <span class="muted" id="reviewMeta"></span>
+        </div>
+        <div id="reviewBody"><p class="muted">尚未运行；点击右上角「运行 20 单对账复核」生成严丝合缝的对账报告。</p></div>
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="panel">
+        <h2>仓库余卷额度</h2>
+        <div id="rollCards" class="roll-cards"></div>
+      </div>
+      <div class="panel">
+        <h2>补铺签单</h2>
+        <div id="ticketList" class="ticket-list"></div>
+      </div>
+      <div class="panel">
+        <h2>额度台账事件</h2>
+        <div id="eventLog" class="event-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

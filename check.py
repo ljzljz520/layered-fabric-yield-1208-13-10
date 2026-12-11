@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Convenience entry point: verify + unit tests + benchmark gates."""
+"""Convenience entry point: verify + unit tests + assistant review + bench."""
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +16,9 @@ if __name__ == "__main__":
     rc = run([sys.executable, "-m", "fabric_nesting.cli", "verify"])
     if rc == 0:
         rc = run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"])
+    if rc == 0:
+        rc = run([sys.executable, "-m", "fabric_nesting.cli",
+                  "assistant-review", "--threads", "4"])
     if rc == 0:
         rc = run([sys.executable, "-m", "fabric_nesting.cli", "bench"])
     sys.exit(rc)
